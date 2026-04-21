@@ -1,0 +1,47 @@
+<body>
+    <div style="background: #2c3e50; color: white; padding: 40px; text-align: center; border-radius: 10px; font-family: sans-serif;">
+        <h1>My Lifetime Exploration List</h1>
+        <p>Hello there, my name is Kyle</p>
+        
+        <div style="margin: 20px;">
+            <input type="text" id="goalInput" placeholder="Enter a dream..." style="padding: 10px; border-radius: 5px; border: none; width: 250px;">
+            <button onclick="addGoal()" style="padding: 10px 20px; cursor: pointer; background: #e74c3c; color: white; border: none; border-radius: 5px;">Add Item</button>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <button onclick="changeFont()" style="padding: 10px; cursor: pointer;">Change Font Family</button>
+            <button onclick="makeBold()" style="padding: 10px; cursor: pointer;">Make Items Bold</button>
+        </div>
+
+        <ul id="explorationList" style="list-style: none; padding: 0; font-size: 1.2rem; line-height: 2;">
+            <li>I am a third year student under the Computer Science course in Emilio Aguinaldo College.</li>
+            <li>I spend most of my time hanging out with friends.</li>
+            <li>I enjoy learning new front end coding techniques and passionate about designing and making websites.</li>
+        </ul>
+    </div>
+
+    <script>
+
+        function addGoal() {
+            const input = document.getElementById('goalInput');
+            const list = document.getElementById('explorationList');
+            if (input.value.trim() !== "") {
+                const li = document.createElement('li');
+                li.textContent = input.value;
+                list.appendChild(li);
+                input.value = ""; 
+            }
+        }
+
+        function changeFont() {
+            const list = document.getElementById('explorationList');
+            list.style.fontFamily = list.style.fontFamily === 'cursive' ? 'serif' : 'cursive';
+        }
+
+
+        function makeBold() {
+            const list = document.getElementById('explorationList');
+            list.style.fontWeight = list.style.fontWeight === 'bold' ? 'normal' : 'bold';
+        }
+    </script>
+</body>
